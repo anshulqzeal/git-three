@@ -89,6 +89,31 @@ export class TestBase {
         this.logPass('Browser closed');
     }
 
+    // ==================== TEST CASES ====================
+    async flipkartIphone17PurchaseTest(): Promise<void> {
+        this.logPass('Starting Flipkart iPhone 17 Purchase Test');
+
+        // Step 0: Fill 'Search for Products, Brands and More' field with 'Iphone 17'
+        const searchField = this.page.getByRole('textbox', { name: 'Search for Products, Brands' });
+        await searchField.fill('Iphone 17');
+
+        // Step 1: Press key 'Enter'
+        await this.page.keyboard.press('Enter');
+
+        // Step 2: Click 'Apple iPhone 17 (Sage, 256 GB)'
+        const iphone17Link = this.page.getByRole('link', { name: 'Apple iPhone 17 (Sage, 256 GB' });
+        await iphone17Link.click();
+
+        // Step 3: Navigate to the product details page
+        await this.page.goto('https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itmcfa57eff7729c?pid=MOBHFN6YNAG4ZTHS&amp;lid=LSTMOBHFN6YNAG4ZTHSWUQQUI&amp;marketplace=FLIPKART&amp;q=Iphone+17&amp;store=tyy%2F4io&amp;srno=s_1_3&amp;otracker=search&amp;otracker1=search&amp;fm=organic&amp;iib=b7f995e6-986e-44d9-a808-e00bf2101452.MOBHFN6YNAG4ZTHS.SEARCH&amp;ppt=None&amp;ppn=None&amp;ssid=4fsmj7zxw00000001779268481930&amp;qH=d551af8cc25073b3&amp;ov_redirect=true');
+
+        // Step 4: Click '512 GB ₹1,02,900'
+        const addToCartButton = this.page.getByRole('link', { name: 'GB ₹1,02,900' });
+        await addToCartButton.click();
+
+        this.logPass('Completed Flipkart iPhone 17 Purchase Test');
+    }
+
     // ==================== LOGGING ====================
     protected logPass(message: string): void {
         this.logger.info(`PASS: ${message}`);
